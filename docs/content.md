@@ -33,18 +33,18 @@ Annoncer les cinq parties, sans les détailler.
 <h2>Contexte</h2>
 <p>Une agence environnementale souhaite comprendre l'évolution de la pollution de l'air dans 26 grandes villes indiennes, identifier les villes aux profils de pollution similaires et disposer d'un outil de suivi et d'alerte interprétable par un commanditaire non spécialiste.</p>
 <p>Les données sont celles du réseau national de surveillance, publiées par le Central Pollution Control Board (CPCB) : mesures quotidiennes de 12 polluants et de l'indice de qualité de l'air (AQI).</p>
-<p>Les niveaux de particules fines (PM2.5) dépassent largement les normes nationales.</p>
-<p class="caption above">Tableau 1 : normes nationales pour les PM2.5 (CPCB, 2009) et dépassements observés.</p>
-<table class="full">
-<tr><th>Durée de référence</th><th class="num">Norme</th><th>Dépassements observés</th></tr>
-<tr><td>Moyenne sur 24 heures</td><td class="num">60 µg/m³</td><td>72 % des jours mesurés à Delhi de 2015 à 2020</td></tr>
-<tr><td>Moyenne annuelle</td><td class="num">40 µg/m³</td><td>17 villes sur 23 en 2019 ; 116 µg/m³ à Delhi sur 2015-2020, soit 2,9 fois la norme</td></tr>
+<p>Les niveaux de particules fines (PM2.5) sont jugés par rapport aux normes nationales de qualité de l'air.</p>
+<p class="caption above">Tableau 1 : normes nationales pour les PM2.5 (CPCB, 2009).</p>
+<table>
+<tr><th>Durée de référence</th><th class="num">Norme</th></tr>
+<tr><td>Moyenne sur 24 heures</td><td class="num">60 µg/m³</td></tr>
+<tr><td>Moyenne annuelle</td><td class="num">40 µg/m³</td></tr>
 </table>
 
 Note:
-Durée indicative : 45 s.
+Durée indicative : 35 s.
 Le commanditaire est une agence environnementale fictive : il attend des résultats interprétables, pas seulement des modèles.
-Les chiffres du tableau viennent de nos données (tableau de bord) : la pollution aux particules fines est un problème massif et durable, en particulier dans le Nord.
+Ces normes servent de référence dans toute l'étude : seuil fixe de la détection et dépassements annoncés par le tableau de bord.
 
 ---
 
@@ -251,12 +251,14 @@ Delhi et Chennai sont les deux villes suivies depuis 2015, aux climats opposés.
 </figure>
 </div>
 <ul class="small">
+<li>PM2.5 au-dessus des normes : à Delhi de 2015 à 2020, 72 % des jours au-dessus de 60 µg/m³ et 116 µg/m³ en moyenne, soit 2,9 fois la norme annuelle ; en 2019, 17 villes sur 23 au-dessus de 40 µg/m³ en moyenne annuelle.</li>
 <li>Distributions asymétriques à droite (coefficient de 1,3 pour l'ozone à 18,9 pour le benzène) : passage au logarithme.</li>
 <li>Quatre familles corrélées : particules et AQI (0,87 à 0,89), oxydes d'azote (NOx–NO : 0,77), aromatiques (benzène–toluène : 0,71) ; l'ozone, le CO et le SO2 apportent une information propre.</li>
 </ul>
 
 Note:
-Durée indicative : 30 s.
+Durée indicative : 40 s.
+La pollution aux particules fines est un problème massif et durable, en particulier dans le Nord.
 Conséquence directe : pour comparer les villes, nous gardons un polluant par famille, soit PM2.5, NO2, CO, SO2 et O3.
 
 ---
