@@ -8,7 +8,7 @@ Format : 15 minutes de présentation, puis 5 minutes de questions.
 
 ## Structure
 
-Les 24 slides suivent le plan d'un mémoire scientifique :
+Les 26 slides suivent le plan d'un mémoire scientifique :
 
 1. Introduction générale : contexte, problématique et objectifs ;
 2. Généralités et concepts fondamentaux : polluants, indice de qualité de l'air, notions utilisées ;

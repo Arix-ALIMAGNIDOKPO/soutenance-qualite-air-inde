@@ -181,6 +181,19 @@
 .reveal figure.h340 img { max-height: 340px; }
 .reveal figure.h280 img { max-height: 280px; }
 .reveal figure.h230 img { max-height: 230px; }
+.reveal figure.h210 img { max-height: 210px; }
+.reveal figure.h200 img { max-height: 200px; }
+
+/* Trois colonnes (deux figures et une liste) */
+.reveal .cols3 {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.reveal .cols3 li { font-size: 0.75em; }
+.reveal .cols3 .caption { font-size: 0.6em; }
 
 /* Texte courant plus petit (sous une figure, par exemple) */
 .reveal p.small,
@@ -252,7 +265,8 @@
   text-align: center;
 }
 
-.reveal section.title-slide p.subtitle { margin-bottom: 70px; font-size: 1.05em; }
+.reveal section.title-slide p.subtitle { margin-bottom: 50px; font-size: 1.05em; }
+.reveal section.title-slide p.annee { margin-top: 40px; }
 
 .reveal section.end-slide p {
   margin-top: 260px;
