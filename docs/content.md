@@ -33,18 +33,10 @@ Annoncer les cinq parties, sans les détailler.
 <h2>Contexte</h2>
 <p>Une agence environnementale souhaite comprendre l'évolution de la pollution de l'air dans 26 grandes villes indiennes, identifier les villes aux profils de pollution similaires et disposer d'un outil de suivi et d'alerte interprétable par un commanditaire non spécialiste.</p>
 <p>Les données sont celles du réseau national de surveillance, publiées par le Central Pollution Control Board (CPCB) : mesures quotidiennes de 12 polluants et de l'indice de qualité de l'air (AQI).</p>
-<p>Les niveaux de particules fines (PM2.5) sont jugés par rapport aux normes nationales de qualité de l'air.</p>
-<p class="caption above">Tableau 1 : normes nationales pour les PM2.5 (CPCB, 2009).</p>
-<table>
-<tr><th>Durée de référence</th><th class="num">Norme</th></tr>
-<tr><td>Moyenne sur 24 heures</td><td class="num">60 µg/m³</td></tr>
-<tr><td>Moyenne annuelle</td><td class="num">40 µg/m³</td></tr>
-</table>
 
 Note:
-Durée indicative : 35 s.
+Durée indicative : 30 s.
 Le commanditaire est une agence environnementale fictive : il attend des résultats interprétables, pas seulement des modèles.
-Ces normes servent de référence dans toute l'étude : seuil fixe de la détection et dépassements annoncés par le tableau de bord.
 
 ---
 
@@ -69,7 +61,7 @@ Ils structurent toute la partie Résultats.
 
 <p class="part">Généralités et concepts fondamentaux</p>
 <h2>Polluants mesurés et indice de qualité de l'air</h2>
-<p class="caption above">Tableau 2 : variables du jeu de données, regroupées par famille, et leurs principales sources.</p>
+<p class="caption above">Tableau 1 : variables du jeu de données, regroupées par famille, et leurs principales sources.</p>
 <table class="full large">
 <tr><th>Famille</th><th>Variables</th><th>Principales sources</th></tr>
 <tr><td>Particules</td><td>PM2.5, PM10</td><td>combustion (trafic, charbon, bois, brûlis agricoles), poussières des routes et des chantiers</td></tr>
@@ -89,7 +81,7 @@ Retenir trois choses : les polluants se regroupent en familles de sources, l'AQ
 
 <p class="part">Généralités et concepts fondamentaux</p>
 <h2>Concepts fondamentaux</h2>
-<p class="caption above">Tableau 3 : notions mobilisées dans l'étude.</p>
+<p class="caption above">Tableau 2 : notions mobilisées dans l'étude.</p>
 <table class="full large">
 <tr><th>Notion</th><th>Définition</th></tr>
 <tr><td>Stationnarité</td><td>moyenne, variance et autocorrélations constantes dans le temps ; condition des modèles ARIMA</td></tr>
@@ -111,7 +103,7 @@ Ne pas lire le tableau : insister sur la stationnarité (condition des ARIMA) e
 <h2>Données et environnement de travail</h2>
 <div class="cols">
 <div>
-<p class="caption above">Tableau 4 : jeu de données étudié.</p>
+<p class="caption above">Tableau 3 : jeu de données étudié.</p>
 <table class="full">
 <tr><th>Élément</th><th>Description</th></tr>
 <tr><td>Source</td><td>CPCB, jeu « Air Quality Data in India » publié sur Kaggle</td></tr>
@@ -141,7 +133,7 @@ Les données brutes sont publiques. Toute l'analyse est reproductible : chaque 
 <p class="part">Matériel et méthodes</p>
 <h2>Prétraitement : contrôles et valeurs suspectes</h2>
 <p>Structure saine : 29 531 lignes ville × jour, aucun doublon, calendrier continu ; 1 374 lignes sans aucune mesure, conservées. Principe de nettoyage : n'écarter que les valeurs impossibles ou issues d'une erreur de mesure ; les pics réels sont conservés, car ce sont eux que la détection cherche.</p>
-<p class="caption above">Tableau 5 : traitement des valeurs suspectes.</p>
+<p class="caption above">Tableau 4 : traitement des valeurs suspectes.</p>
 <table class="full">
 <tr><th>Cas</th><th>Diagnostic</th><th>Décision</th><th class="num">Valeurs</th></tr>
 <tr><td>Zéros exacts</td><td>appareils à l'arrêt, pas un air pur</td><td>convertis en manquants</td><td class="num">11 478</td></tr>
@@ -167,7 +159,7 @@ Le nettoyage reste ciblé : 1,1 % des mesures.
 <p class="caption">Figure 1 : part de valeurs manquantes par ville et par variable.</p>
 </figure>
 <div>
-<p class="caption above">Tableau 6 : types de manquants selon la longueur du trou.</p>
+<p class="caption above">Tableau 5 : types de manquants selon la longueur du trou.</p>
 <table class="full">
 <tr><th>Type</th><th class="num">Part</th><th>Traitement</th></tr>
 <tr><td>Jamais mesuré (≥ 90 %)</td><td class="num">35,9 %</td><td>série retirée</td></tr>
@@ -198,7 +190,7 @@ Seuls les trous de 1 à 3 jours sont comblés, par interpolation linéaire, l
 <p class="caption">Figure 2 : PM2.5 mensuel de Delhi, série officielle et moyenne des 3 stations présentes de 2015 à 2019.</p>
 </figure>
 <div>
-<p class="caption above">Tableau 7 : stations ayant mesuré le PM2.5 dans l'année.</p>
+<p class="caption above">Tableau 6 : stations ayant mesuré le PM2.5 dans l'année.</p>
 <table class="full">
 <tr><th>Ville</th><th class="num">2015</th><th class="num">2017</th><th class="num">2018</th><th class="num">2019</th></tr>
 <tr><td>Delhi</td><td class="num">10</td><td class="num">17</td><td class="num">37</td><td class="num">37</td></tr>
@@ -222,7 +214,7 @@ Ce travail utilise le second fichier du jeu, station_day.csv. Les nouvelles stat
 
 <p class="part">Matériel et méthodes</p>
 <h2>Méthodes d'analyse et d'évaluation</h2>
-<p class="caption above">Tableau 8 : démarche suivie pour chaque objectif spécifique.</p>
+<p class="caption above">Tableau 7 : démarche suivie pour chaque objectif spécifique.</p>
 <table class="full large">
 <tr><th>Objectif</th><th>Données</th><th>Méthodes</th><th>Évaluation</th></tr>
 <tr><td>Typologie des villes</td><td>18 villes, 2019 ; moyenne et écart-type de 5 polluants</td><td>ACP, K-means, CAH de Ward, analyse discriminante</td><td>silhouette, indice de Rand ajusté, 4 tests de sensibilité</td></tr>
@@ -251,7 +243,7 @@ Delhi et Chennai sont les deux villes suivies depuis 2015, aux climats opposés.
 </figure>
 </div>
 <ul class="small">
-<li>PM2.5 au-dessus des normes : à Delhi de 2015 à 2020, 72 % des jours au-dessus de 60 µg/m³ et 116 µg/m³ en moyenne, soit 2,9 fois la norme annuelle ; en 2019, 17 villes sur 23 au-dessus de 40 µg/m³ en moyenne annuelle.</li>
+<li>PM2.5 au-dessus des normes nationales : à Delhi de 2015 à 2020, 72 % des jours au-dessus de 60 µg/m³ et 116 µg/m³ en moyenne, soit 2,9 fois la norme annuelle ; en 2019, 17 villes sur 23 au-dessus de 40 µg/m³ en moyenne annuelle.</li>
 <li>Distributions asymétriques à droite (coefficient de 1,3 pour l'ozone à 18,9 pour le benzène) : passage au logarithme.</li>
 <li>Quatre familles corrélées : particules et AQI (0,87 à 0,89), oxydes d'azote (NOx–NO : 0,77), aromatiques (benzène–toluène : 0,71) ; l'ozone, le CO et le SO2 apportent une information propre.</li>
 </ul>
@@ -286,7 +278,7 @@ Lecture du plan : à droite les villes les plus polluées (Patna, Delhi, Gurugr
 
 <p class="part">Résultats et discussion</p>
 <h2>Typologie des villes : trois profils de pollution</h2>
-<p class="caption above">Tableau 9 : les trois profils (K-means, k = 3, profils 2019 des 18 villes).</p>
+<p class="caption above">Tableau 8 : les trois profils (K-means, k = 3, profils 2019 des 18 villes).</p>
 <table class="full">
 <tr><th>Profil</th><th>Villes</th><th class="num">PM2.5 moyen</th><th>Signature</th></tr>
 <tr><td>Plaine du Gange</td><td>Delhi, Gurugram, Kolkata, Lucknow, Patna</td><td class="num">94,7 µg/m³</td><td>pollution la plus forte et la plus variable</td></tr>
@@ -327,7 +319,7 @@ Le premier clivage est géographique : la plaine du Gange, loin de la mer. Le s
 <p class="caption">Figure 9 : décomposition MSTL du logarithme du PM2.5 à Delhi.</p>
 </figure>
 <div>
-<p class="caption above">Tableau 10 : saisons, tendance et effet du confinement.</p>
+<p class="caption above">Tableau 9 : saisons, tendance et effet du confinement.</p>
 <table class="full">
 <tr><th></th><th>Delhi</th><th>Chennai</th></tr>
 <tr><td>Mois le plus pollué</td><td>novembre (× 2,15)</td><td>janvier (× 1,33)</td></tr>
@@ -354,7 +346,7 @@ La p-valeur est corrigée de la corrélation entre mois (Hirsch et Slack, 1984).
 <h2>Évolution du PM2.5 : stationnarité de la série</h2>
 <div class="cols">
 <div>
-<p class="caption above">Tableau 11 : conclusion croisée des tests ADF et KPSS (seuil de 5 %).</p>
+<p class="caption above">Tableau 10 : conclusion croisée des tests ADF et KPSS (seuil de 5 %).</p>
 <table class="full">
 <tr><th>Version testée</th><th>Delhi</th><th>Chennai</th></tr>
 <tr><td>Série brute</td><td>stationnaire (*)</td><td>à préciser</td></tr>
@@ -391,7 +383,7 @@ La rupture de Delhi précède d'un mois le confinement national du 25 mars 2020�
 <p class="caption">Figure 10 : prévisions des moyennes mensuelles de 2019, apprises sur 2015-2018.</p>
 </figure>
 <div>
-<p class="caption above">Tableau 12 : MAE (µg/m³) des prévisions mensuelles.</p>
+<p class="caption above">Tableau 11 : MAE (µg/m³) des prévisions mensuelles.</p>
 <table class="full">
 <tr><th>Ville, année</th><th class="num">Simple</th><th class="num">Holt</th><th class="num">Holt-Winters</th><th class="num">Naïf saisonnier</th></tr>
 <tr><td>Delhi, 2018</td><td class="num">83,2</td><td class="num">84,2</td><td class="num">11,8</td><td class="num">17,8</td></tr>
@@ -421,7 +413,7 @@ Ces résultats sont transmis à la prévision : ordres ARIMA candidats et Holt-
 <img src="img/figures/mae_par_horizon.png" alt="MAE par horizon des quatre modèles en 2019">
 <p class="caption">Figure 11 : erreur absolue moyenne (MAE) par horizon des quatre modèles en 2019.</p>
 </figure>
-<p class="caption above">Tableau 13 : MAE en 2019 (µg/m³) et écart à la persistance.</p>
+<p class="caption above">Tableau 12 : MAE en 2019 (µg/m³) et écart à la persistance.</p>
 <table class="full mid">
 <tr><th>Modèle</th><th class="num">Delhi J+1</th><th class="num">J+4</th><th class="num">J+7</th><th class="num">Chennai J+1</th><th class="num">J+4</th><th class="num">J+7</th></tr>
 <tr><td>Persistance</td><td class="num">27,95</td><td class="num">48,98</td><td class="num">53,15</td><td class="num">13,49</td><td class="num">19,20</td><td class="num">21,27</td></tr>
@@ -442,7 +434,7 @@ L'ordre est choisi sur les données jusqu'au 25 décembre 2018 seulement : un m
 <h2>Prévision : robustesse en 2020 et intervalles de prévision</h2>
 <div class="cols">
 <div>
-<p class="caption above">Tableau 14 : écart de la MAE de l'ARIMA à la persistance, par fenêtre (%).</p>
+<p class="caption above">Tableau 13 : écart de la MAE de l'ARIMA à la persistance, par fenêtre (%).</p>
 <table class="full">
 <tr><th>Ville</th><th>Fenêtre</th><th class="num">n</th><th class="num">J+1</th><th class="num">J+4</th><th class="num">J+7</th></tr>
 <tr><td>Delhi</td><td>2019</td><td class="num">365</td><td class="num">−0,2</td><td class="num">−12,6</td><td class="num">−17,3</td></tr>
@@ -481,7 +473,7 @@ Les fenêtres de 2020 sont petites (70 à 99 jours) : ce sont des observatio
 </figure>
 <div>
 <p>Référence : calendrier construit pour l'étude (Diwali 2015-2019, brûlis d'automne à Delhi et Gurugram, confinement de 2020).</p>
-<p class="caption above">Tableau 15 : extrait de l'évaluation sur les 5 villes (22 Diwali).</p>
+<p class="caption above">Tableau 14 : extrait de l'évaluation sur les 5 villes (22 Diwali).</p>
 <table class="full">
 <tr><th>Réglage</th><th class="num">Diwali</th><th class="num">Hasard</th><th class="num">Alertes / an</th></tr>
 <tr><td>z-score, 14 j, seuil 2,5</td><td class="num">73 %</td><td class="num">21 %</td><td class="num">18,7</td></tr>
@@ -557,7 +549,7 @@ Il couvre les trois attendus du sujet : carte des villes colorée par cluster, 
 
 <p class="part">Résultats et discussion</p>
 <h2>Discussion : limites de l'étude</h2>
-<p class="caption above">Tableau 16 : principales limites et leur effet sur les résultats.</p>
+<p class="caption above">Tableau 15 : principales limites et leur effet sur les résultats.</p>
 <table class="full">
 <tr><th>Limite</th><th>Effet sur les résultats</th></tr>
 <tr><td>Réseau de stations : Delhi passe de 10 à 37 stations ; 15 villes sur 26 n'en ont qu'une</td><td>série de Delhi 5 % plus basse (11 % en 2018) : une partie de la baisse vient du réseau</td></tr>
