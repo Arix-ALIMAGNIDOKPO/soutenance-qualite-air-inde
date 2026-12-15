@@ -4,7 +4,7 @@
 <h1>Suivi et prévision de la qualité de l'air<br>dans les grandes villes indiennes (2015-2020)</h1>
 <p class="subtitle">Soutenance de projet</p>
 <p>Présenté par :</p>
-<p>Ange Arix ALIMAGNIDOKPO<br>Ornella KINTOMONHO<br>Yani HAFID<br>Wilen YAICI</p>
+<p>Ange ALIMAGNIDOKPO<br>Ornella KINTOMONHO<br>Yani HAFID<br>Wilen YAICI</p>
 <p class="annee">Année universitaire 2026-2027</p>
 
 Note:
@@ -41,9 +41,18 @@ Le commanditaire est une agence environnementale fictive : il attend des résul
 ---
 
 <p class="part">Introduction générale</p>
-<h2>Problématique et objectifs</h2>
+<h2>Problématique</h2>
 <p>Les mesures sont abondantes mais hétérogènes : couverture inégale selon les villes et les polluants, valeurs manquantes réelles, réseau de stations qui évolue. Elles doivent être traitées avant d'éclairer une décision.</p>
 <p class="question">Comment caractériser, prévoir et surveiller la pollution aux particules fines dans les grandes villes indiennes à partir des mesures quotidiennes du réseau national ?</p>
+
+Note:
+Durée indicative : 20 s.
+Lire la question centrale.
+
+---
+
+<p class="part">Introduction générale</p>
+<h2>Objectifs</h2>
 <p>L'objectif principal est de construire une chaîne d'analyse reproductible, des données brutes au tableau de bord. De manière spécifique, il s'agira de :</p>
 <ul>
 <li>établir une typologie des villes selon leur profil de pollution ;</li>
@@ -53,8 +62,8 @@ Le commanditaire est une agence environnementale fictive : il attend des résul
 </ul>
 
 Note:
-Durée indicative : 40 s.
-Lire la question centrale. Les quatre objectifs spécifiques correspondent aux quatre questions du sujet : regroupement des villes, stationnarité, prévision contre un modèle naïf, anomalies et fausses alertes.
+Durée indicative : 25 s.
+Les quatre objectifs spécifiques correspondent aux quatre questions du sujet : regroupement des villes, stationnarité, prévision contre un modèle naïf, anomalies et fausses alertes.
 Ils structurent toute la partie Résultats.
 
 ---

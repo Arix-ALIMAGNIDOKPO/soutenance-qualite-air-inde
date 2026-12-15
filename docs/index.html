@@ -50,6 +50,25 @@
                 transition: 'none',
                 plugins: [ RevealMarkdown, RevealNotes, RevealZoom ]
             });
+
+            // Tout ce qui suit le titre (h2) est regroupé dans un bloc centré verticalement (css : .corps).
+            Reveal.on( 'ready', function() {
+                document.querySelectorAll( '.reveal .slides section' ).forEach( function( slide ) {
+                    var titre = slide.querySelector( ':scope > h2' );
+                    if( !titre || slide.querySelector( ':scope > .corps' ) ) return;
+                    var corps = document.createElement( 'div' ), contenu = document.createElement( 'div' );
+                    corps.className = 'corps';
+                    contenu.className = 'corps-contenu';
+                    var n = titre.nextSibling;
+                    while( n ) {
+                        var suivant = n.nextSibling;
+                        if( !( n.nodeType === 1 && n.matches( 'aside.notes' ) ) ) contenu.appendChild( n );
+                        n = suivant;
+                    }
+                    corps.appendChild( contenu );
+                    titre.after( corps );
+                } );
+            } );
         </script>
 
     </body>
