@@ -8,13 +8,13 @@ Format : 15 minutes de présentation, puis 5 minutes de questions.
 
 ## Structure
 
-Les 27 slides suivent le plan d'un mémoire scientifique :
+Les 26 slides suivent le plan d'un mémoire scientifique :
 
 1. Introduction générale : contexte, problématique et objectifs ;
 2. Généralités et concepts fondamentaux : polluants, indice de qualité de l'air, notions utilisées ;
 3. Matériel et méthodes : données, prétraitement, méthodes d'analyse et d'évaluation ;
 4. Résultats et discussion : typologie des villes, évolution du PM2.5, prévision, détection des pics, tableau de bord, limites ;
-5. Conclusion générale et perspectives, puis références.
+5. Conclusion générale et perspectives.
 
 Les figures et les tableaux sont numérotés ; les chiffres viennent des notebooks et du rapport du projet.
 

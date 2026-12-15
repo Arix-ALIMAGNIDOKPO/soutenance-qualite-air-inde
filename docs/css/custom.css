@@ -284,6 +284,23 @@
 .reveal section.title-slide p.subtitle { margin-bottom: 50px; font-size: 1.05em; }
 .reveal section.title-slide p.annee { margin-top: 40px; }
 
+/* Présenté par (à gauche) et supervision (à droite), comme sur la page de garde d'un mémoire */
+.reveal section.title-slide .auteurs {
+  display: flex;
+  justify-content: space-between;
+  margin: 0 70px;
+}
+
+.reveal section.title-slide .auteurs p { text-align: left; }
+.reveal section.title-slide .auteurs > div:last-child p { text-align: right; }
+
+.reveal section.title-slide p.role {
+  margin-bottom: 10px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
 .reveal section.end-slide p {
   margin-top: 260px;
   color: var(--navy);

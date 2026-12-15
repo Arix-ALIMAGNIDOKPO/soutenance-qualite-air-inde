@@ -3,8 +3,16 @@
 <div class="logo-top"><img src="img/logos/uspn.png" alt="Université Sorbonne Paris Nord"></div>
 <h1>Suivi et prévision de la qualité de l'air<br>dans les grandes villes indiennes (2015-2020)</h1>
 <p class="subtitle">Soutenance de projet</p>
-<p>Présenté par :</p>
+<div class="auteurs">
+<div>
+<p class="role">Présenté par :</p>
 <p>Ange ALIMAGNIDOKPO<br>Ornella KINTOMONHO<br>Yani HAFID<br>Wilen YAICI</p>
+</div>
+<div>
+<p class="role">Sous la supervision de :</p>
+<p>Louenas BOUNIA</p>
+</div>
+</div>
 <p class="annee">Année universitaire 2026-2027</p>
 
 Note:
@@ -636,41 +644,6 @@ Réseau : Delhi passe de 10 à 37 stations, 15 villes sur 26 n'en ont qu'un
 Note:
 Durée indicative : 40 s.
 Reprendre la question centrale : on peut caractériser (trois profils), prévoir (mieux que la persistance au-delà de J+1) et surveiller (Diwali retrouvé 18 fois sur 22), dans les limites présentées.
-
----
-
-<p class="part">Références</p>
-<h2>Références</h2>
-<div class="cols">
-<div>
-<p class="refs-head">Bibliographie</p>
-<ul class="refs">
-<li>Bandara, K., Hyndman, R. J. et Bergmeir, C. (2021). MSTL: A seasonal-trend decomposition algorithm for time series with multiple seasonal patterns. arXiv:2107.13462.</li>
-<li>Central Pollution Control Board (2009). National Ambient Air Quality Standards. Gazette of India, 18 novembre 2009.</li>
-<li>Dickey, D. A. et Fuller, W. A. (1979). Distribution of the estimators for autoregressive time series with a unit root. Journal of the American Statistical Association, 74(366), 427-431.</li>
-<li>Hirsch, R. M. et Slack, J. R. (1984). A nonparametric trend test for seasonal data with serial dependence. Water Resources Research, 20(6), 727-732.</li>
-<li>Hubert, L. et Arabie, P. (1985). Comparing partitions. Journal of Classification, 2, 193-218.</li>
-</ul>
-</div>
-<div>
-<p class="refs-head">&nbsp;</p>
-<ul class="refs">
-<li>Kwiatkowski, D., Phillips, P. C. B., Schmidt, P. et Shin, Y. (1992). Testing the null hypothesis of stationarity against the alternative of a unit root. Journal of Econometrics, 54, 159-178.</li>
-<li>Rousseeuw, P. J. (1987). Silhouettes: a graphical aid to the interpretation and validation of cluster analysis. Journal of Computational and Applied Mathematics, 20, 53-65.</li>
-<li>Sen, P. K. (1968). Estimates of the regression coefficient based on Kendall's tau. Journal of the American Statistical Association, 63(324), 1379-1389.</li>
-<li>Zivot, E. et Andrews, D. W. K. (1992). Further evidence on the great crash, the oil-price shock, and the unit-root hypothesis. Journal of Business and Economic Statistics, 10(3), 251-270.</li>
-</ul>
-<p class="refs-head">Webographie</p>
-<ul class="refs">
-<li>Rao, R. (2020). Air Quality Data in India (2015-2020). Kaggle. https://www.kaggle.com/datasets/rohanrao/air-quality-data-in-india</li>
-<li>Central Pollution Control Board. https://cpcb.nic.in</li>
-</ul>
-</div>
-</div>
-
-Note:
-Durée indicative : 5 s.
-Slide à laisser affichée si une question porte sur une méthode.
 
 ---
 
