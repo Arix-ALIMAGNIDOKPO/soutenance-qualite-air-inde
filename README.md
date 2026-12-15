@@ -2,6 +2,8 @@
 
 Slides de la soutenance du projet [Air-Quality-in-India](https://github.com/Arix-ALIMAGNIDOKPO/Air-Quality-in-India) : suivi et prévision de la qualité de l'air dans 26 grandes villes indiennes (2015-2020).
 
+Voir les slides : https://arix-alimagnidokpo.github.io/soutenance-qualite-air-inde/
+
 Format : 15 minutes de présentation, puis 5 minutes de questions. Les annexes, sous la dernière slide (flèche du bas), servent pour les questions.
 
 ## Modifier les slides
