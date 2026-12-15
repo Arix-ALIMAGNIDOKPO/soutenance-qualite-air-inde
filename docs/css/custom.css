@@ -86,17 +86,21 @@
   text-align: left;
 }
 
-/* Contenu sous le titre, centré verticalement entre le titre et le pied de page
-   (bloc créé par le script de index.html). */
-.reveal .corps {
+/* Rubrique, titre et contenu forment un seul bloc (créé par le script de index.html),
+   centré verticalement au-dessus du pied de page, un peu au-dessus du centre exact :
+   le titre reste collé au texte, et une slide pleine garde son titre en haut. */
+.reveal .page {
   display: flex;
   flex-direction: column;
-  height: calc(100% - 135px);
+  height: calc(100% - 40px);
 }
 
-.reveal .corps-contenu { margin: auto 0; }
+.reveal .page::before { content: ""; flex: 2 1 0; }
+.reveal .page::after { content: ""; flex: 3 1 0; }
 
-.reveal .corps-contenu > :last-child { margin-bottom: 0; }
+.reveal .bloc { flex: none; }
+
+.reveal .bloc > :last-child { margin-bottom: 0; }
 
 /*********************************************
  * Question centrale

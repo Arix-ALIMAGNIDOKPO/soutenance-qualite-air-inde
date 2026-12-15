@@ -51,22 +51,18 @@
                 plugins: [ RevealMarkdown, RevealNotes, RevealZoom ]
             });
 
-            // Tout ce qui suit le titre (h2) est regroupé dans un bloc centré verticalement (css : .corps).
+            // Rubrique, titre (h2) et contenu sont regroupés dans un bloc centré verticalement (css : .page).
             Reveal.on( 'ready', function() {
                 document.querySelectorAll( '.reveal .slides section' ).forEach( function( slide ) {
-                    var titre = slide.querySelector( ':scope > h2' );
-                    if( !titre || slide.querySelector( ':scope > .corps' ) ) return;
-                    var corps = document.createElement( 'div' ), contenu = document.createElement( 'div' );
-                    corps.className = 'corps';
-                    contenu.className = 'corps-contenu';
-                    var n = titre.nextSibling;
-                    while( n ) {
-                        var suivant = n.nextSibling;
-                        if( !( n.nodeType === 1 && n.matches( 'aside.notes' ) ) ) contenu.appendChild( n );
-                        n = suivant;
-                    }
-                    corps.appendChild( contenu );
-                    titre.after( corps );
+                    if( !slide.querySelector( ':scope > h2' ) || slide.querySelector( ':scope > .page' ) ) return;
+                    var page = document.createElement( 'div' ), bloc = document.createElement( 'div' );
+                    page.className = 'page';
+                    bloc.className = 'bloc';
+                    Array.from( slide.childNodes ).forEach( function( n ) {
+                        if( !( n.nodeType === 1 && n.matches( 'aside.notes' ) ) ) bloc.appendChild( n );
+                    } );
+                    page.appendChild( bloc );
+                    slide.insertBefore( page, slide.firstChild );
                 } );
             } );
         </script>
