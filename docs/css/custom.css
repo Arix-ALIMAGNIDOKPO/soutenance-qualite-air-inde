@@ -1,0 +1,366 @@
+/* Ajouts propres à la soutenance, par-dessus dist/theme/masterclass.css.
+   Mêmes règles que le thème : fond blanc, texte #222, titres bleus. */
+
+:root {
+  --blue: rgb(0, 139, 210);
+  --blue-2: rgb(0, 118, 178);
+  --green: rgb(0, 167, 98);
+  --brick: rgb(182, 108, 90);
+  --brick-2: rgb(150, 82, 66);
+  --night: #1b3a2f;
+  --ink: #222;
+  --muted: #5b6470;
+  --line: #e3e8ee;
+  --soft: rgb(235, 236, 237);
+
+  /* Couleurs des trois profils de villes, reprises de la figure */
+  --gange: #e41a1c;
+  --mines: #377eb8;
+  --autres: #4daf4a;
+}
+
+/* Couleur par partie : --c (plein) et --c-soft (fond clair) */
+.reveal .t1 { --c: var(--blue);    --c-soft: #e3f2fa; }
+.reveal .t2 { --c: var(--blue-2);  --c-soft: #e1edf5; }
+.reveal .t3 { --c: var(--green);   --c-soft: #e2f5ec; }
+.reveal .t4 { --c: var(--brick);   --c-soft: #f6ebe8; }
+.reveal .t5 { --c: var(--brick-2); --c-soft: #f2e6e2; }
+
+/*********************************************
+ * Pied de page : logo de l'université
+ *********************************************/
+.reveal .footer img {
+  height: 44px;
+  margin: 0;
+}
+
+/*********************************************
+ * Icônes (fichiers dans img/icons, classes dans css/icons.css)
+ *********************************************/
+.reveal .ico {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  background-color: currentColor;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  vertical-align: -0.12em;
+}
+
+.reveal li .ico {
+  margin-right: 0.2em;
+  color: var(--c, var(--blue));
+}
+
+/*********************************************
+ * Textes
+ *********************************************/
+.reveal p.center { text-align: center; }
+
+.reveal section.statement p { text-align: center; }
+
+.reveal p.src {
+  margin: 0.3em 0 0;
+  color: var(--muted);
+  font-size: 0.4em;
+  text-align: center;
+}
+
+.reveal p.small { font-size: 0.55em; }
+
+.reveal ul.compact { font-size: 0.62em; }
+.reveal ul.compact li { margin: 0.3em 0; }
+
+.reveal .lead {
+  margin: 0.6em auto 0;
+  max-width: 24em;
+  font-size: 0.8em;
+  line-height: 1.4;
+  text-align: center;
+}
+
+/*********************************************
+ * Couverture et ouvertures de partie
+ *********************************************/
+.reveal section.cover h1 {
+  margin: 0 0 0.5em;
+  font-size: 1.9em;
+  line-height: 1.1;
+}
+
+.reveal section.cover .cover-sub {
+  margin: 0;
+  font-size: 0.8em;
+  text-align: center;
+}
+
+.reveal section.cover .cover-ctx {
+  margin: 1.2em 0 0;
+  color: var(--muted);
+  font-size: 0.55em;
+  text-align: center;
+}
+
+.reveal section.cover .byline {
+  margin: 0.8em 0 0;
+  font-size: 0.65em;
+  font-weight: 600;
+  text-align: center;
+}
+
+.reveal section.section h2 {
+  margin: 0;
+  font-size: 1.9em;
+  line-height: 1.1;
+}
+
+/*********************************************
+ * Chaîne de traitement sur une ligne
+ *********************************************/
+.reveal .steps {
+  display: flex;
+  gap: 0.3em;
+  justify-content: center;
+  margin: 0.8em 0;
+}
+
+.reveal .steps .step {
+  flex: 1;
+  padding: 0.6em 0.2em;
+  border-radius: 0.3em;
+  color: #fff;
+  font-size: 0.5em;
+  font-weight: 600;
+  text-align: center;
+}
+
+.reveal .steps .step .ico {
+  display: block;
+  width: 1.6em;
+  height: 1.6em;
+  margin: 0 auto 0.4em;
+}
+
+.reveal .steps .step small {
+  display: block;
+  margin-top: 0.4em;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 0.7em;
+  font-weight: normal;
+  line-height: 1.3;
+}
+
+.reveal .steps .s1 { background: var(--blue); }
+.reveal .steps .s2 { background: var(--blue-2); }
+.reveal .steps .s3 { background: var(--green); }
+.reveal .steps .s4 { background: var(--brick); }
+.reveal .steps .s5 { background: var(--brick-2); }
+.reveal .steps .s6 { background: var(--night); }
+
+.reveal .cmd {
+  display: inline-block;
+  padding: 0.1em 0.5em;
+  border-radius: 0.25em;
+  background: #0d1117;
+  color: #c9d1d9;
+  font-family: Consolas, "Courier New", monospace;
+}
+
+/*********************************************
+ * Les quatre questions
+ *********************************************/
+.reveal .qgrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.35em;
+  margin-top: 0.4em;
+  text-align: left;
+}
+
+.reveal .qcard {
+  display: grid;
+  grid-template-columns: 1.4em 1fr;
+  gap: 0.45em;
+  align-items: start;
+  padding: 0.45em 0.55em;
+  border-left: 5px solid var(--c);
+  border-radius: 0.25em;
+  background: var(--c-soft);
+}
+
+.reveal .qcard > .ico {
+  width: 1.2em;
+  height: 1.2em;
+  color: var(--c);
+}
+
+.reveal .qcard .k {
+  display: block;
+  color: var(--c);
+  font-size: 0.5em;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.reveal .qcard .q {
+  display: block;
+  margin-top: 0.2em;
+  font-size: 0.5em;
+  line-height: 1.3;
+}
+
+/*********************************************
+ * Chiffres clés
+ *********************************************/
+.reveal .kpis {
+  display: grid;
+  grid-template-columns: repeat(var(--n, 3), 1fr);
+  gap: 0.4em;
+  margin: 0.6em 0 0;
+}
+
+.reveal .kpi {
+  padding: 0.5em 0.4em 0.55em;
+  border-top: 5px solid var(--c, var(--blue));
+  border-radius: 0 0 0.25em 0.25em;
+  background: var(--c-soft, #e3f2fa);
+  text-align: center;
+}
+
+.reveal .kpi .v {
+  display: block;
+  color: var(--c, var(--blue));
+  font-size: 1.1em;
+  font-weight: 600;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.reveal .kpi .l {
+  display: block;
+  margin-top: 0.4em;
+  font-size: 0.45em;
+  line-height: 1.3;
+}
+
+/*********************************************
+ * Réponse à une question
+ *********************************************/
+.reveal .answer-box {
+  margin: 0.4em auto 0.5em;
+  padding: 0.5em 0.8em;
+  border-left: 6px solid var(--green);
+  border-radius: 0.25em;
+  background: #e2f5ec;
+  font-size: 0.6em;
+  line-height: 1.35;
+  text-align: left;
+}
+
+.reveal .answer-box .k {
+  color: var(--green);
+  font-weight: 600;
+}
+
+/*********************************************
+ * Figure + texte côte à côte
+ *********************************************/
+.reveal .split {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 0.6em;
+  align-items: center;
+  text-align: left;
+}
+
+.reveal .split img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  max-height: none;
+  margin: 0;
+}
+
+.reveal .split ul {
+  margin: 0 0 0 0.9em;
+  font-size: 0.55em;
+}
+
+.reveal .split li { margin: 0.4em 0; }
+
+.reveal img.fig {
+  display: block;
+  max-height: 430px;
+  margin: 0.3em auto 0;
+}
+
+/* Profils de villes */
+.reveal .dot {
+  display: inline-block;
+  width: 0.75em;
+  height: 0.75em;
+  margin-right: 0.3em;
+  border-radius: 50%;
+  vertical-align: -0.05em;
+}
+
+.reveal .split ul.profiles {
+  margin-left: 0;
+  list-style: none;
+}
+
+.reveal .profiles li { margin: 0.7em 0; }
+.reveal .profiles .name { font-weight: 600; }
+.reveal .profiles .val { display: block; color: var(--muted); }
+
+/*********************************************
+ * Tableau de bord : vignettes et pages
+ *********************************************/
+.reveal .dash {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.3em 0.5em;
+  max-width: 86%;
+  margin: 0.2em auto 0;
+}
+
+.reveal .dash figure { margin: 0; }
+
+.reveal .dash img,
+.reveal img.shot {
+  display: block;
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: 0.2em;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.reveal .dash img { width: 100%; }
+
+.reveal .dash figcaption {
+  margin-top: 0.2em;
+  font-size: 0.45em;
+  text-align: center;
+}
+
+.reveal img.shot {
+  max-width: 100%;
+  max-height: 450px;
+  margin: 0.2em auto 0;
+}
+
+/*********************************************
+ * Divers
+ *********************************************/
+.reveal table { font-size: 0.6em; }
+.reveal table th { color: var(--blue); }
+
+/* Slides chargées : listes plus serrées */
+.reveal section.dense ul,
+.reveal section.dense ol { font-size: 0.62em; }
+.reveal section.dense li { margin: 0.35em 0; }
