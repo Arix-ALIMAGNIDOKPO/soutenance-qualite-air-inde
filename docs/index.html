@@ -5,12 +5,10 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-        <title>Qualité de l'air dans les grandes villes indiennes : soutenance</title>
+        <title>Suivi et prévision de la qualité de l'air dans les grandes villes indiennes</title>
 
         <link rel="stylesheet" href="dist/reveal.css">
         <link rel="stylesheet" href="dist/theme/masterclass.css" id="theme">
-        <link rel="stylesheet" href="plugin/highlight/monokai.css">
-        <link rel="stylesheet" href="css/icons.css">
         <link rel="stylesheet" href="css/custom.css">
     </head>
 
@@ -19,16 +17,15 @@
         <div class="reveal">
             <div class="footer">
                 <img src="img/logos/uspn.png" alt="Université Sorbonne Paris Nord">
+                <span>Suivi et prévision de la qualité de l'air dans les grandes villes indiennes</span>
             </div>
 
             <div class="slides">
                 <!-- Le contenu est dans content.md.
-                     "---" seul sur une ligne = nouvelle slide horizontale,
-                     "--" seul sur une ligne = slide verticale (en dessous),
+                     "---" seul sur une ligne = nouvelle slide,
                      "Note:" = notes de l'orateur (touche S pendant la présentation). -->
                 <section data-markdown="content.md"
                          data-separator="^\r?\n---\r?\n$"
-                         data-separator-vertical="^\r?\n--\r?\n$"
                          data-separator-notes="^Note:"
                          data-charset="utf-8">
                 </section>
@@ -37,19 +34,21 @@
 
         <script src="dist/reveal.js"></script>
         <script src="plugin/markdown/markdown.js"></script>
-        <script src="plugin/highlight/highlight.js"></script>
         <script src="plugin/notes/notes.js"></script>
         <script src="plugin/zoom/zoom.js"></script>
 
         <script>
             Reveal.initialize({
-                controls: true,
-                progress: true,
+                width: 1280,
+                height: 720,
+                margin: 0.04,
+                center: false,
+                controls: false,
+                progress: false,
                 slideNumber: 'c/t',
                 hash: true,
-                center: true,
-                transition: 'slide',
-                plugins: [ RevealMarkdown, RevealHighlight, RevealNotes, RevealZoom ]
+                transition: 'none',
+                plugins: [ RevealMarkdown, RevealNotes, RevealZoom ]
             });
         </script>
 
